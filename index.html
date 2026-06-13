@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Koushik LK — Resume</title>
+
+<!-- ============================================================
+     FONTS
+     Display / label face : JetBrains Mono  (code-editor feel)
+     Body face            : Inter           (clean, readable)
+     ============================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================================================================
+   1. DESIGN TOKENS
+   ================================================================ */
+:root{
+  /* --- Color palette ---------------------------------------- */
+  --bg:            #060a10;   /* near-black slate canvas        */
+  --panel:         #0d141d;   /* card / sidebar surface        */
+  --panel-raised:  #131c28;   /* slightly lighter surface      */
+  --line:          #233040;   /* hairline borders               */
+  --line-soft:     #1b2733;
+
+  --text-primary:  #e7edf3;   /* main copy                      */
+  --text-secondary:#a3b2c2;   /* supporting copy                */
+  --text-muted:    #5e6f82;   /* captions / meta                */
+
+  --accent-cyan:   #5eead4;   /* primary accent  - data/AI      */
+  --accent-amber:  #fbbf73;   /* secondary accent - highlights  */
+  --accent-violet: #a5b4fc;   /* tertiary accent - tags         */
+
+  --ok:            #5eead4;
+
+  /* --- Type scale --------------------------------------------- */
+  --font-display: 'JetBrains Mono', monospace;
+  --font-body:    'Inter', sans-serif;
+
+  --fs-name:      2.6rem;
+  --fs-title:     1.05rem;
+  --fs-h2:        0.95rem;
+  --fs-h3:        1.05rem;
+  --fs-body:      0.94rem;
+  --fs-small:     0.8rem;
+  --fs-xs:        0.7rem;
+
+  /* --- Layout --------------------------------------------------*/
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  16px;
+  --gap:        28px;
+  --maxw:       1180px;
+}
+
+/* ================================================================
+   2. RESET / BASE
+   ================================================================ */
+*,
+*::before,
+*::after{
+  box-sizing: border-box;
+}
+
+html{
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body{
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  color: var(--text-primary);
+  background:
+    radial-gradient(circle at 12% 8%,  rgba(94,234,212,0.05), transparent 38%),
+    radial-gradient(circle at 92% 4%,  rgba(251,191,115,0.035), transparent 42%),
+    radial-gradient(circle at 50% 100%,rgba(165,180,252,0.035), transparent 50%),
+    var(--bg);
+  min-height: 100vh;
+  padding: 40px 20px 70px;
+}
+
+h1, h2, h3, h4{
+  margin: 0;
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+p{ margin: 0 0 0.6em 0; }
+p:last-child{ margin-bottom: 0; }
+
+ul{ margin: 0; padding: 0; list-style: none; }
+
+a{
+  color: var(--accent-cyan);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color .18s ease, color .18s ease;
+}
+a:hover, a:focus-visible{
+  border-bottom-color: var(--accent-cyan);
+}
+a:focus-visible{
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ================================================================
+   3. PAGE FRAME
+   ================================================================ */
+.page{
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+/* ================================================================
+   4. TERMINAL HEADER  (signature element)
+   A faux terminal window that "boots" the candidate's profile.
+   ================================================================ */
+.terminal{
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 30px 60px -35px rgba(0,0,0,0.7);
+  animation: rise .6s cubic-bezier(.16,1,.3,1) both;
+}
+
+@keyframes rise{
+  from{ opacity:0; transform: translateY(14px); }
+  to{   opacity:1; transform: translateY(0); }
+}
+
+.terminal__bar{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: var(--panel-raised);
+  border-bottom: 1px solid var(--line);
+}
+
+.terminal__dot{
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.terminal__dot--red{    background:#ff6464; }
+.terminal__dot--yellow{ background:#ffc858; }
+.terminal__dot--green{  background:#5eead4; }
+
+.terminal__path{
+  margin-left: 10px;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.terminal__body{
+  padding: 34px clamp(20px, 4vw, 48px) 38px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: end;
+}
+
+.terminal__prompt{
+  font-family: var(--font-display);
+  font-size: var(--fs-small);
+  color: var(--accent-cyan);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.terminal__prompt::before{
+  content: '❯';
+  color: var(--accent-amber);
+}
+
+.cursor{
+  display: inline-block;
+  width: 9px;
+  height: 1.1em;
+  background: var(--accent-cyan);
+  margin-left: 4px;
+  animation: blink 1.05s step-end infinite;
+  vertical-align: text-bottom;
+}
+@keyframes blink{
+  50%{ opacity: 0; }
+}
+
+.terminal__name{
+  font-size: var(--fs-name);
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.terminal__name span{
+  color: var(--accent-cyan);
+}
+
+.terminal__role{
+  margin-top: 10px;
+  font-family: var(--font-body);
+  font-size: var(--fs-title);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.terminal__role .pipe{
+  color: var(--line);
+  margin: 0 10px;
+}
+
+.terminal__tagline{
+  margin-top: 16px;
+  max-width: 56ch;
+  color: var(--text-secondary);
+  font-size: var(--fs-body);
+}
+
+/* contact column inside terminal header */
+.contact-stack{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  min-width: 240px;
+}
+
+.contact-stack__item{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.contact-stack__key{
+  color: var(--accent-amber);
+  min-width: 64px;
+  display: inline-block;
+}
+
+.contact-stack__item a{
+  color: var(--text-secondary);
+  border-bottom: 1px dashed var(--line);
+}
+.contact-stack__item a:hover{
+  color: var(--accent-cyan);
+  border-bottom-color: var(--accent-cyan);
+}
+
+/* ================================================================
+   5. MAIN GRID  (sidebar + content)
+   ================================================================ */
+.layout{
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: var(--gap);
+  align-items: start;
+}
+
+@media (max-width: 880px){
+  .layout{
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================================================================
+   6. SHARED CARD / PANEL STYLE
+   ================================================================ */
+.panel{
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 24px clamp(18px, 3vw, 28px);
+}
+
+.panel + .panel{ margin-top: var(--gap); }
+
+/* --- Scroll reveal --- */
+.reveal{
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1);
+}
+.reveal.is-visible{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Section heading styled like a code comment */
+.section-head{
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.section-head__tag{
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+.section-head__title{
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+}
+
+.section-head__rule{
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--line), transparent);
+  align-self: center;
+}
+
+/* ================================================================
+   7. SIDEBAR CONTENTS
+   ================================================================ */
+.sidebar{
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.sidebar .panel + .panel{ margin-top: 0; }
+
+/* --- About / location block --- */
+.meta-list{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.meta-list__row{
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 10px;
+  font-size: var(--fs-small);
+}
+.meta-list__label{
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--accent-amber);
+  letter-spacing: 0.06em;
+  padding-top: 2px;
+}
+.meta-list__value{
+  color: var(--text-secondary);
+}
+
+/* --- Skill bars / tags --- */
+.skill-group{
+  margin-bottom: 18px;
+}
+.skill-group:last-child{ margin-bottom: 0; }
+
+.skill-group__label{
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.tag-row{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag{
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  background: var(--panel-raised);
+  transition: border-color .18s ease, color .18s ease, transform .18s ease;
+}
+.tag:hover{
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  transform: translateY(-2px);
+}
+
+/* language proficiency bars */
+.bar{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.bar:last-child{ margin-bottom: 0; }
+
+.bar__top{
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+}
+.bar__top span:last-child{
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--accent-amber);
+}
+.bar__track{
+  height: 6px;
+  border-radius: 999px;
+  background: var(--panel-raised);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.bar__fill{
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--accent-cyan), var(--accent-violet));
+}
+
+/* --- Achievements (sidebar) --- */
+.achv{
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.achv__item{
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: 12px;
+}
+.achv__rank{
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--accent-amber);
+  background: var(--panel-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+}
+.achv__title{
+  font-weight: 600;
+  font-size: var(--fs-small);
+  color: var(--text-primary);
+}
+.achv__meta{
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  margin: 2px 0 4px;
+}
+.achv__desc{
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* ================================================================
+   8. MAIN CONTENT
+   ================================================================ */
+.content{
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.content .panel + .panel{ margin-top: 0; }
+
+/* --- Summary --- */
+.summary-text{
+  color: var(--text-secondary);
+  font-size: var(--fs-body);
+  max-width: 70ch;
+}
+.summary-text strong{
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* --- Education timeline --- */
+.timeline{
+  position: relative;
+  padding-left: 28px;
+}
+.timeline::before{
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--line);
+}
+.timeline__item{
+  position: relative;
+  padding-bottom: 26px;
+}
+.timeline__item:last-child{ padding-bottom: 0; }
+
+.timeline__dot{
+  position: absolute;
+  left: -28px;
+  top: 4px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent-cyan);
+}
+.timeline__item--current .timeline__dot{
+  background: var(--accent-cyan);
+  box-shadow: 0 0 0 4px rgba(94,234,212,0.15);
+}
+
+.timeline__head{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.timeline__title{
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.timeline__date{
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--accent-amber);
+  white-space: nowrap;
+}
+
+.timeline__org{
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+}
+
+.status-pill{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--accent-cyan);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin-top: 6px;
+}
+.status-pill::before{
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 0 3px rgba(94,234,212,0.18);
+}
+
+/* --- Projects --- */
+.project-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+@media (max-width: 760px){
+  .project-grid{ grid-template-columns: 1fr; }
+}
+
+.project-card{
+  background: var(--panel-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.project-card:hover{
+  border-color: var(--accent-cyan);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px -28px rgba(94,234,212,0.45);
+}
+
+.project-card__head{
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.project-card__title{
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.project-card__date{
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--accent-amber);
+}
+
+.project-card__desc{
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.project-card__stack{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.project-card__stack .tag{
+  font-size: 0.65rem;
+  padding: 4px 9px;
+  color: var(--accent-violet);
+  border-color: var(--line-soft);
+}
+.project-card__stack .tag:hover{
+  color: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+}
+
+/* ================================================================
+   9. FOOTER
+   ================================================================ */
+.footer{
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  padding-top: 6px;
+}
+.footer .accent{ color: var(--accent-cyan); }
+
+/* ================================================================
+   10. RESPONSIVE TWEAKS
+   ================================================================ */
+@media (max-width: 640px){
+  :root{
+    --fs-name: 2rem;
+  }
+  .terminal__body{
+    grid-template-columns: 1fr;
+  }
+  .contact-stack{
+    min-width: 0;
+  }
+  .meta-list__row{
+    grid-template-columns: 80px 1fr;
+  }
+}
+
+/* ================================================================
+   11. REDUCED MOTION
+   ================================================================ */
+@media (prefers-reduced-motion: reduce){
+  *{
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .cursor{ animation: none; opacity: 1; }
+}
+
+/* ================================================================
+   12. PRINT STYLES
+   Resumes get printed / exported to PDF often — keep it sober.
+   ================================================================ */
+@media print{
+  .reveal{
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  body{
+    background: #ffffff;
+    color: #1a1a1a;
+    padding: 0;
+  }
+  .page{ max-width: 100%; }
+  .terminal, .panel{
+    background: #ffffff;
+    border: 1px solid #d8dee4;
+    box-shadow: none;
+    animation: none;
+    break-inside: avoid;
+  }
+  .terminal__bar{ background: #f3f5f7; }
+  .terminal__name,
+  .section-head__title,
+  .timeline__title,
+  .project-card__title{
+    color: #0f1620;
+  }
+  .terminal__prompt, .cursor{ display: none; }
+  a{ color: #0f1620; border-bottom: 1px solid #0f1620; }
+  .tag, .status-pill{
+    border-color: #c7d0d8;
+    color: #334;
+  }
+  .layout{ grid-template-columns: 280px 1fr; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ============================================================
+       HEADER — terminal window introducing the candidate
+       ============================================================ -->
+  <header class="terminal reveal" aria-label="Profile header">
+    <div class="terminal__bar">
+      <span class="terminal__dot terminal__dot--red"   aria-hidden="true"></span>
+      <span class="terminal__dot terminal__dot--yellow" aria-hidden="true"></span>
+      <span class="terminal__dot terminal__dot--green" aria-hidden="true"></span>
+      <span class="terminal__path">koushik@gmuniversity ~ resume.sh</span>
+    </div>
+
+    <div class="terminal__body">
+      <div>
+        <p class="terminal__prompt">whoami<span class="cursor" aria-hidden="true"></span></p>
+        <h1 class="terminal__name">Koushik <span>L K</span></h1>
+        <p class="terminal__role">
+          Computer Science &amp; Engineering Student
+          <span class="pipe">/</span>
+          Aspiring Software &amp; AI Engineer
+        </p>
+        <p class="terminal__tagline">
+          Building practical machine-learning and full-stack projects, with a growing
+          focus on secure, AI-driven systems — currently exploring how intelligent
+          defense platforms can make everyday software safer.
+        </p>
+      </div>
+
+      <div class="contact-stack" aria-label="Contact details">
+        <div class="contact-stack__item">
+          <span class="contact-stack__key">email</span>
+          <a href="mailto:koushiklk2005@gmail.com">koushiklk2005@gmail.com</a>
+        </div>
+        <div class="contact-stack__item">
+          <span class="contact-stack__key">phone</span>
+          <a href="tel:+919019665337">+91 90196 65337</a>
+        </div>
+        <div class="contact-stack__item">
+          <span class="contact-stack__key">location</span>
+          <span>Davangere, Karnataka, IN</span>
+        </div>
+        <div class="contact-stack__item">
+          <span class="contact-stack__key">profile</span>
+          <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <div class="contact-stack__item">
+          <span class="contact-stack__key">gender</span>
+          <span>Male</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN LAYOUT — sidebar + content
+       ============================================================ -->
+  <div class="layout">
+
+    <!-- ========================== SIDEBAR ========================== -->
+    <aside class="sidebar">
+
+      <!-- Address / quick facts -->
+      <section class="panel reveal" aria-labelledby="profile-head">
+        <div class="section-head">
+          <span class="section-head__tag">//</span>
+          <h2 class="section-head__title" id="profile-head">Profile</h2>
+          <span class="section-head__rule" aria-hidden="true"></span>
+        </div>
+        <div class="meta-list">
+          <div class="meta-list__row">
+            <span class="meta-list__label">address</span>
+            <span class="meta-list__value">
+              782/A-8 Mahalasa, 10th Cross,<br />
+              Srinivasa Nagara, Davanagere
+            </span>
+          </div>
+          <div class="meta-list__row">
+            <span class="meta-list__label">focus</span>
+            <span class="meta-list__value">
+              Software Development, AI/ML, Cybersecurity
+            </span>
+          </div>
+          <div class="meta-list__row">
+            <span class="meta-list__label">status</span>
+            <span class="meta-list__value">
+              Pursuing B.E. in CSE &mdash; open to internships
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technical skills -->
+      <section class="panel reveal" aria-labelledby="skills-head">
+        <div class="section-head">
+          <span class="section-head__tag">//</span>
+          <h2 class="section-head__title" id="skills-head">Skills</h2>
+          <span class="section-head__rule" aria-hidden="true"></span>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group__label">Languages &amp; Tech</div>
+          <div class="tag-row">
+            <span class="tag">C</span>
+            <span class="tag">Python</span>
+            <span class="tag">Java</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group__label">Frameworks &amp; Tools</div>
+          <div class="tag-row">
+            <span class="tag">Flask</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">React.js</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">NumPy</span>
+            <span class="tag">Scikit-learn</span>
+            <span class="tag">Redis</span>
+            <span class="tag">Git &amp; GitHub</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group__label">Concepts</div>
+          <div class="tag-row">
+            <span class="tag">Machine Learning</span>
+            <span class="tag">Blockchain</span>
+            <span class="tag">JWT Auth</span>
+            <span class="tag">AES-256-GCM</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Languages spoken -->
+      <section class="panel reveal" aria-labelledby="lang-head">
+        <div class="section-head">
+          <span class="section-head__tag">//</span>
+          <h2 class="section-head__title" id="lang-head">Languages</h2>
+          <span class="section-head__rule" aria-hidden="true"></span>
+        </div>
+
+        <div class="bar">
+          <div class="bar__top">
+            <span>English</span>
+            <span>fluent</span>
+          </div>
+          <div class="bar__track">
+            <div class="bar__fill" style="width: 88%;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Soft skills -->
+      <section class="panel reveal" aria-labelledby="soft-head">
+        <div class="section-head">
+          <span class="section-head__tag">//</span>
+          <h2 class="section-head__title" id="soft-head">Strengths</h2>
+          <span class="section-head__rule" aria-hidden="true"></span>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Leadership</span>
+          <span class="tag">Time Management</span>
+          <span class="tag">Decision Making</span>
+          <span class="tag">Problem Solving</span>
+          <span class="tag">Teamwork</span>
+        </div>
+      </section>
+
+      <!-- Achievements -->
+      <section class="panel reveal" aria-labelledby="achv-head">
+        <div class="section-head">
+          <span class="section-head__tag">//</span>
+          <h2 class="section-head__title" id="achv-head">Achievements</h2>
+          <span class="section-head__rule" aria-hidden="true"></span>
+        </div>
+
+        <div class="achv">
+          <div class="achv__item">
+            <span class="achv__rank" aria-hidden="true">2nd</span>
+            <div>
+              <div class="achv__title">Data Hunt</div>
+              <div class="achv__meta">Nov 2024</div>
+              <p class="achv__desc">
+                Treasure-hunt style event solving data-based clues and puzzles,
+                testing analytical and problem-solving skills.
+              </p>
+            </div>
+          </div>
+
+          <div class="achv__item">
+            <span class="achv__rank" aria-hidden="true">2nd</span>
+            <div>
+              <div class="achv__title">Tallest Tower Competition</div>
+              <div class="achv__meta">Nov 2025</div>
+              <p class="achv__desc">
+                Team challenge to build the tallest, most stable tower using only
+                drinking straws — testing creativity, engineering and teamwork.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- ========================== MAIN CONTENT ========================== -->
+    <main class="content">
+
+      <!-- Summary -->
+      <section class="panel reveal" aria-labelledby="summary-head">
+        <div class="section-head">
+          <span class="section-head__tag">//</span>
+          <h2 class="section-head__title" id="summary-head">Summary</h2>
+          <span class="section-head__rule" aria-hidden="true"></span>
+        </div>
+        <p class="summary-text">
+          I'm <strong>Koushik L K</strong>, a Computer Science and Engineering student
+          with a strong interest in software development, artificial intelligence and
+          emerging technologies. Through academic and personal projects I've built
+          hands-on experience in programming, web development, and machine learning.
+          I bring strong problem-solving, analytical, and teamwork skills along with
+          a steady commitment to continuous learning. My goal is to design innovative
+          technology solutions, contribute meaningfully to the IT industry, and grow
+          toward a successful career in software engineering and technology development.
+        </p>
+      </section>
+
+      <!-- Education -->
+      <section class="panel reveal" aria-labelledby="edu-head">
+        <div class="section-head">
+          <span class="section-head__tag">//</span>
+          <h2 class="section-head__title" id="edu-head">Education</h2>
+          <span class="section-head__rule" aria-hidden="true"></span>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline__item timeline__item--current">
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <div class="timeline__head">
+              <span class="timeline__title">B.E. — Computer Science &amp; Engineering</span>
+              <span class="timeline__date">Oct 2023 – Present</span>
+            </div>
+            <div class="timeline__org">GM University</div>
+            <span class="status-pill">in progress</span>
+          </div>
+
+          <div class="timeline__item">
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <div class="timeline__head">
+              <span class="timeline__title">Pre-University Course (PUC / 12th)</span>
+              <span class="timeline__date">Sep 2021 – Mar 2023</span>
+            </div>
+            <div class="timeline__org">Nuthan Independent PU College</div>
+          </div>
+
+          <div class="timeline__item">
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <div class="timeline__head">
+              <span class="timeline__title">SSLC (10th Grade)</span>
+              <span class="timeline__date">May 2020 – Mar 2021</span>
+            </div>
+            <div class="timeline__org">Secondary School</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section class="panel reveal" aria-labelledby="proj-head">
+        <div class="section-head">
+          <span class="section-head__tag">//</span>
+          <h2 class="section-head__title" id="proj-head">Projects</h2>
+          <span class="section-head__rule" aria-hidden="true"></span>
+        </div>
+
+        <div class="project-grid">
+
+          <article class="project-card reveal">
+            <div class="project-card__head">
+              <h3 class="project-card__title">Sales Forecasting Using Linear Regression</h3>
+              <span class="project-card__date">Mar 2025 – Apr 2025</span>
+            </div>
+            <p class="project-card__desc">
+              A machine learning project that analyzes historical sales data and
+              predicts future sales trends, helping businesses make better decisions
+              around inventory, budgeting, and strategic planning.
+            </p>
+            <div class="project-card__stack">
+              <span class="tag">Python</span>
+              <span class="tag">Linear Regression</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">NumPy</span>
+              <span class="tag">Scikit-learn</span>
+              <span class="tag">Matplotlib</span>
+              <span class="tag">Flask</span>
+              <span class="tag">HTML/CSS</span>
+              <span class="tag">SQLite/CSV</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-card__head">
+              <h3 class="project-card__title">Cyber Defense System</h3>
+              <span class="project-card__date">Mar 2026 – Jun 2026</span>
+            </div>
+            <p class="project-card__desc">
+              An AI-powered cybersecurity platform for real-time threat detection and
+              prevention. Integrates AI/ML, blockchain, FastAPI, React and Redis to
+              enhance security and system monitoring — with secure authentication,
+              encrypted communication, and blockchain-based activity logging for
+              improved cyber resilience.
+            </p>
+            <div class="project-card__stack">
+              <span class="tag">React.js</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">Python</span>
+              <span class="tag">AI / ML</span>
+              <span class="tag">Blockchain</span>
+              <span class="tag">Redis</span>
+              <span class="tag">AES-256-GCM</span>
+              <span class="tag">JWT Auth</span>
+              <span class="tag">Git &amp; GitHub</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <span class="accent">~/resume</span> &mdash; last updated June 2026
+  </footer>
+
+</div>
+
+<script>
+  // Reveal each section one by one as it scrolls into view.
+  const revealEls = document.querySelectorAll('.reveal');
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealEls.forEach((el) => observer.observe(el));
+  } else {
+    // Fallback: just show everything.
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+</script>
+
+</body>
+</html>
